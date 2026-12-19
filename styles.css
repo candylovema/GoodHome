@@ -76,8 +76,22 @@ a {
 
 button,
 input,
-select {
+select,
+textarea {
   font-family: inherit;
+}
+
+/* Reading Progress Bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--gold), #f0d7a3);
+  z-index: 250;
+  pointer-events: none;
+  transition: width 0.08s linear;
 }
 
 .container {
@@ -178,6 +192,22 @@ select {
 
 .nav-links a:not(.nav-cta):hover::after {
   width: 100%;
+}
+
+.nav-share {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.9);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-share:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: var(--gold-light);
 }
 
 .nav-cta {
@@ -637,6 +667,131 @@ select {
   color: var(--text-muted-light);
 }
 
+/* Dual-Mode Lifestyle & Business Scenario Switcher */
+.scenario-box {
+  margin-top: 56px;
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 40px 36px;
+  box-shadow: var(--shadow-sm);
+}
+
+.scenario-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 28px;
+}
+
+.scenario-head h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  margin-bottom: 8px;
+}
+
+.scenario-head p {
+  color: var(--text-body);
+  font-size: 0.95rem;
+}
+
+.scenario-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.scenario-tab {
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-ivory);
+  color: var(--text-body);
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.scenario-tab:hover {
+  border-color: var(--gold);
+  color: var(--text-dark);
+}
+
+.scenario-tab.active {
+  background: var(--bg-dark);
+  border-color: var(--bg-dark);
+  color: var(--gold-light);
+  box-shadow: 0 8px 20px rgba(17, 19, 23, 0.18);
+}
+
+.scenario-panel {
+  display: none;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.scenario-panel.active {
+  display: grid;
+}
+
+.scenario-img {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  aspect-ratio: 4 / 3;
+  background: #14161a;
+}
+
+.scenario-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scenario-tag {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #8b6936;
+  background: var(--gold-soft);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.scenario-body h4 {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  margin-bottom: 14px;
+  line-height: 1.35;
+}
+
+.scenario-body ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.scenario-body li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 0.93rem;
+  color: var(--text-body);
+}
+
+.scenario-body li::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-size: 0.8rem;
+}
+
 /* ==========================================================================
    Section 2: Gallery
    ========================================================================== */
@@ -744,6 +899,74 @@ select {
 /* ==========================================================================
    Section 3: Specifications & Area Breakdown
    ========================================================================== */
+.value-compare {
+  display: grid;
+  grid-template-columns: 1fr auto 1.2fr 1fr;
+  gap: 18px;
+  align-items: center;
+  background: linear-gradient(135deg, #1b1e25, #121419);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  margin-bottom: 28px;
+  border: 1px solid rgba(216, 184, 130, 0.3);
+  box-shadow: var(--shadow-md);
+}
+
+.vc-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vc-label {
+  font-size: 0.8rem;
+  color: var(--text-muted-light);
+}
+
+.vc-num {
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.vc-num small {
+  font-size: 0.92rem;
+  font-weight: 400;
+}
+
+.vc-featured .vc-num {
+  color: var(--gold-light);
+}
+
+.vc-bonus {
+  background: rgba(216, 184, 130, 0.12);
+  border: 1px solid rgba(216, 184, 130, 0.3);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+}
+
+.vc-bonus .vc-num {
+  color: #7ee0ad;
+}
+
+.vc-note {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.vc-divider {
+  font-family: var(--font-en);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 184, 130, 0.35);
+}
+
 .area-card {
   background: var(--bg-white);
   border: 1px solid var(--border-light);
@@ -1375,6 +1598,71 @@ input[type="range"] {
 }
 
 /* ==========================================================================
+   Section 6.5: FAQ Accordion
+   ========================================================================== */
+.faq-list {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.faq-item {
+  background: var(--bg-ivory);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.faq-item[open] {
+  background: var(--bg-white);
+  border-color: rgba(184, 146, 90, 0.5);
+  box-shadow: var(--shadow-sm);
+}
+
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-family: var(--font-sans);
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--gold);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.faq-item[open] summary::after {
+  content: "−";
+}
+
+.faq-item p {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(26, 28, 32, 0.1);
+  font-size: 0.94rem;
+  color: var(--text-body);
+  line-height: 1.8;
+}
+
+/* ==========================================================================
    Section 7: Contact & Appointment
    ========================================================================== */
 .contact-grid {
@@ -1496,19 +1784,42 @@ input[type="range"] {
 .appointment-card h3 {
   font-family: var(--font-serif);
   font-size: 1.38rem;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
-.appointment-card > p {
+.form-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.form-head-row p {
   font-size: 0.88rem;
   color: var(--text-muted);
-  margin-bottom: 22px;
+  margin: 0;
+}
+
+.live-badge {
+  flex-shrink: 0;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--sage-soft);
+  color: var(--sage);
+  border: 1px solid rgba(46, 82, 66, 0.25);
+}
+
+.req {
+  color: #c0392b;
 }
 
 .viewing-form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 15px;
 }
 
 .form-row {
@@ -1530,7 +1841,8 @@ input[type="range"] {
 }
 
 .form-row input,
-.form-row select {
+.form-row select,
+.form-row textarea {
   padding: 11px 14px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-light);
@@ -1538,13 +1850,111 @@ input[type="range"] {
   font-size: 0.94rem;
   color: var(--text-dark);
   outline: none;
-  transition: border-color 0.2s ease;
+  resize: vertical;
+  transition: border-color 0.2s ease, background 0.2s ease;
 }
 
 .form-row input:focus,
-.form-row select:focus {
+.form-row select:focus,
+.form-row textarea:focus {
   border-color: var(--gold);
   background: #fff;
+}
+
+.form-status {
+  font-size: 0.86rem;
+  min-height: 0;
+  border-radius: var(--radius-sm);
+}
+
+.form-status.error {
+  padding: 10px 14px;
+  background: #fdf0ef;
+  color: #a93226;
+  border: 1px solid #f5c6cb;
+}
+
+.form-status.info {
+  padding: 10px 14px;
+  background: #fef9ec;
+  color: #8b6936;
+  border: 1px solid rgba(184, 146, 90, 0.35);
+}
+
+.btn-spinner {
+  display: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+button.loading .btn-spinner {
+  display: inline-block;
+}
+
+button.loading {
+  opacity: 0.82;
+  pointer-events: none;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.booking-success {
+  text-align: center;
+  padding: 12px 4px;
+}
+
+.success-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: var(--sage);
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px rgba(46, 82, 66, 0.28);
+}
+
+.booking-success h4 {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  margin-bottom: 8px;
+}
+
+.success-sub {
+  font-size: 0.9rem;
+  color: var(--text-body);
+  margin-bottom: 18px;
+}
+
+.success-summary {
+  text-align: left;
+  background: var(--bg-ivory);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  font-size: 0.88rem;
+  color: var(--text-dark);
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dock-share {
+  background: var(--bg-white);
+  color: var(--text-dark);
+  border: 1px solid var(--border-light);
+  cursor: pointer;
 }
 
 .form-actions {
@@ -1772,8 +2182,14 @@ input[type="range"] {
   .community-hero-grid,
   .map-lifestyle-grid,
   .calc-card,
-  .contact-grid {
+  .contact-grid,
+  .scenario-panel,
+  .value-compare {
     grid-template-columns: 1fr;
+  }
+
+  .vc-divider {
+    justify-self: start;
   }
 }
 
@@ -1835,7 +2251,9 @@ input[type="range"] {
   .specs-table-wrap,
   .floorplan-card,
   .calc-card,
-  .appointment-card {
+  .appointment-card,
+  .scenario-box,
+  .value-compare {
     padding: 24px 20px;
   }
 
